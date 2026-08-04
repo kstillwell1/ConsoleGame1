@@ -440,6 +440,16 @@ private:
         if (GetTile(col, row + 1) == '^') {
             LoseLife(); // spikes hurt
         }
+		
+		if (GetTile(col, row - 1) == '?') {
+			SetTile(col, row - 2, 'C'); // coin blocks
+			SetTile(col, row - 1, '#'); // Sets to ground tile so another coin doesn't spawn
+		}
+		
+		if (GetTile(col, row - 1) == 'B') {
+			SetTile(col, row - 1, ' '); // Breakable block breaks here
+			velX = velY = 0.0f;
+		}
     }
 
     void CheckLevelComplete() {
